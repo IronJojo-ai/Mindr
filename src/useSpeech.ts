@@ -8,7 +8,7 @@ export function useSpeech(onText: (t: string) => void, onError: (m: string) => v
     if (listening) return rec.current?.stop()
     const SR = (window as any).SpeechRecognition ?? (window as any).webkitSpeechRecognition
     const hint = 'Bitte ins Textfeld tippen und das Mikrofon der iOS-Tastatur nutzen.'
-    if (!SR) return onError(Spracherkennung nicht verfügbar. ${hint})
+    if (!SR) return onError('Spracherkennung nicht verfügbar. ' + hint)
     const r = new SR()
     let gotText = false
     r.lang = 'de-DE'
@@ -17,11 +17,11 @@ export function useSpeech(onText: (t: string) => void, onError: (m: string) => v
     r.onresult = (e: any) => {
       const said = Array.from(e.results as ArrayLike<any>, (x) => x[0].transcript).join('')
       if (said.trim()) gotText = true
-      onText(base ? ${base} ${said} : said)
+      onText(base ? base + ' ' + said : said)
     }
     r.onerror = (e: any) => {
       if (e.error === 'aborted' || gotText) return
-      onError(Mikrofon-Fehler (${e.error}). ${hint})
+      onError('Mikrofon-Fehler (' + e.error + '). ' + hint)
     }
     r.onend = () => setListening(false)
     rec.current = r
