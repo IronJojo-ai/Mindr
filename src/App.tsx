@@ -6,7 +6,12 @@ import { KeyError, parseText } from './parse'
 import type { Action, Draft } from './types'
 
 type Entry = Action & { sentAt: string }
-const shortcut = (query: string) => { window.location.href = `shortcuts://run-shortcut?${query}` }
+const shortcut = (query: string) => {
+  const a = document.createElement('a')
+  a.href = shortcuts://run-shortcut?${query}
+  a.target = '_top'
+  a.click()
+}
 
 function load<T>(key: string, fallback: T): T {
   try { return JSON.parse(localStorage.getItem(key) ?? '') as T } catch { return fallback }
@@ -55,7 +60,7 @@ export default function App() {
       <header className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Mindr</h1>
         <div className="flex gap-2">
-        <button onClick={() => confirm('Aufräum-Kurzbefehl wirklich starten?') && shortcut('name=MindrCleanup')}
+        <button onClick={() => confirm('Aufräum-Kurzbefehl wirklich starten?') && shortcut('name=MindrCleanup&input=text&text=cleanup')}
           className="rounded-full bg-zinc-900 px-3 py-2 text-sm text-zinc-300">🧹 Aufräumen</button>
           <button onClick={() => setSettings(true)} aria-label="Einstellungen" className="rounded-full bg-zinc-900 px-3 py-2 text-sm">⚙️</button>
         </div>
