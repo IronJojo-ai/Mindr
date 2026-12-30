@@ -8,7 +8,7 @@ import type { Action, Draft } from './types'
 type Entry = Action & { sentAt: string }
 const shortcut = (query: string) => {
   const a = document.createElement('a')
-  a.href = shortcuts://run-shortcut?${query}
+  a.href = `shortcuts://run-shortcut?${query}`
   a.target = '_top'
   a.click()
 }
